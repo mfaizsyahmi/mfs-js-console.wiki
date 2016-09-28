@@ -1,0 +1,47 @@
+==clc, clear, cls==
+Clears the console log
+
+==dlimg==
+Downloads images. There are two modes:
+#Download images on the page the command is run
+#Download a range of images from the specified url pattern
+ dlimg [options]
+Please consult [[#listimg|listimg]] for a full syntax for the above mode
+ dlimg <url-pattern> <start> <end>
+Please consult [[#genlinks|genlinks]] for a full syntax for the above mode.
+
+==echo==
+Classic echo command. Prints back whatever string is provided as argument. No argument results in a blank line.
+
+==exec==
+Executes a text file url containing a compatible mfs-js-console batch file.
+ exec <url>
+;url
+:url to text file
+
+==genlinks==
+Generates a list of links of the specified range
+ genlinks <url-pattern> <start> <end>
+;url-pattern
+:a url pattern containing a placeholder $1
+:example: http://your.domain.here/foo/bar/$1.jpg
+;start
+:the starting number
+;end
+:the ending number
+Currently numbers are not padded, so a workaround is to include leading zeroes in the pattern.
+
+==help==
+Prints a list of commands.
+
+==listimg==
+Lists images on the page the command is run.
+ listimg [-thumb] [-w minwidth] [-W maxwidth] [-h minheight] [-H maxheight]
+;-thumb
+:Outputs thumbnails instead of links
+;-w minwidth, -W maxwidth, -h minheight, -H maxheight
+:Filters the images to the dimensions provided
+
+==play==
+Play[s] html5-compatible media file[s].
+ play <url-list> [-nocontrols] [-loop] [-autoplay]
