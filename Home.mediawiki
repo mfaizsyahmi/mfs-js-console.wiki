@@ -15,3 +15,7 @@
 ==Planned features==
 *aliases
 *GUI icon binds to commands
+
+==Usage notes==
+*Press the ~ key to bring up the console. ''currently working on a way to override keypress interception''
+*Clicking on a command in the console log (defaults to green colour) copies it to the input text box.
