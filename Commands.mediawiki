@@ -45,3 +45,26 @@ Lists images on the page the command is run.
 ==play==
 Play[s] html5-compatible media file[s].
  play <url-list> [-nocontrols] [-loop] [-autoplay]
+
+==reload==
+Reloads the page the console is currently in, resetting the console.
+
+==savevar==
+Commits variables (see "var") to Greasemonkey's data storage. The new variables will take effect on subsequent page loads on any tab.
+
+==time==
+Outputs the time
+
+==type==
+Loads a text file from a url and outputs it on the console log.
+
+==var==
+Views and modifies variables.
+ var
+The above command lists out all variable key value pairs.
+ var key [value]
+*Sets variable "key" to "value". 
+*Currently value can only be a single word with no space. mfs js console will try to convert numerical values to the correct type, and will store other data as string.
+*Omitting value sets it to ''undefined'', effectively deleting the variable for the current session.
+''Note:'' Modified values only have an effect on the local session, and gets reverted on page load. Execute ''savevar'' to commit the changes permanently.
+
