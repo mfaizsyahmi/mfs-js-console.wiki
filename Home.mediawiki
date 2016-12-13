@@ -1,21 +1,29 @@
-'''mfs-js-console''' is a GM userscript that adds a tiny CLI on pages
+'''mfs-js-console''' is a GM userscript that adds a little CLI on pages
 
 ==Available features==
 *argument parsing with "quoted strings", -key values and -switches
-*list images +filter by min and max sizes +display as thumb
+*most-recently used (MRU) list
+*list images on page
+**filter by min and max sizes
+**display as thumb
 *generate a list of links with sequential names e.g. 1.jpg to 10.jpg
-*download images on page, or a list of iamges with sequential names (see above)
+*download images on page, or a list of images with sequential names (see above)
 *play HTML5-supported audio and video files
 *sequential and timed batch execution. Used with audio-video, for example, to write the lyrics as the song plays
-*rudimentary custom command support
+*variables
+**variables set to page element attributes using CSS/jQuery/querySelector selector syntax
+*variable substitution in commands[note 1]
+*aliases
+*global mode. console output from any page to all pages with console set to global mode.
+*custom command support
+[note 1]: functionality toggled using variable value
 
 ==Commands==
-''tba''
+''Main page: [https://github.com/mfaizsyahmi/mfs-js-console/wiki/Commands Commands]''
 
 ==Planned features==
-*aliases
 *GUI icon binds to commands
 
 ==Usage notes==
-*Press the ~ key to bring up the console. ''currently working on a way to override keypress interception''
+*Press the ~ key to bring up the console. ''hold ctrl key to override.''
 *Clicking on a command in the console log (defaults to green colour) copies it to the input text box.
