@@ -42,6 +42,7 @@ Generates a list of links of the specified range
 Currently numbers are not padded, so a workaround is to include leading zeroes in the pattern.
 
 If variable "genlinks-anyname" is set to true, then url-pattern would not require a placeholder. The downside is you cannot define name prefixes.
+
 ==global==
 Toggles global mode on and off. When global mode is on, the console output is shared among all consoles in the browser that have the global mode on. 
  global value
@@ -49,7 +50,9 @@ If value evaluates to true, global mode is turned on and vice versa.
 
 This command stores the global mode state in the "global" variable. This means you can execute "savevar" and have global mode enabled on console load.
 
-''Note:'' Do not edit the "global" variable directly. The changes will ''not'' take effect immediately.
+''Notes:''
+*Do not edit the "global" variable directly. The changes will ''not'' take effect immediately.
+*This command does not affect the MRU. (at least for now)
 
 ==help==
 Prints a list of commands.
@@ -75,10 +78,14 @@ Commits variables (see "var") to Greasemonkey's data storage. The new variables 
 ==time==
 Outputs the time. By default it displays the date and time of your locality.
  time [-d|-t|-iso|-utc]
-;-d: outputs the date only
-;-t: outputs the time only
-;-utc: outputs the UTC time
-;-iso: outputs an ISO-formatted UTC time
+;-d
+: outputs the date only
+;-t
+: outputs the time only
+;-utc
+: outputs the UTC time
+;-iso
+: outputs an ISO-formatted UTC time
 
 ==type==
 Loads a text file from a url and outputs it on the console log.
@@ -96,7 +103,8 @@ The above command lists out all variable key value pairs.
 ===Selectors===
 Var can now retrieve values from the web page and put it in variables.
  var key $ selector contentType [attr]
-;selector: A CSS/jQuery/querySelector selector string to select HTML elements. Surround with double quotes if the selector string have spaces.
+;selector
+: A CSS/jQuery/querySelector selector string to select HTML elements. Surround with double quotes if the selector string have spaces.
 ;contentType
 :what content to retrieve
 :*text - the text inside the element
@@ -105,10 +113,17 @@ Var can now retrieve values from the web page and put it in variables.
 ;attr: (for "attr" contentType) the attribute name
 
 ===Special variables===
-;cmd_varsubst: If set to true, enables variable substitution, using the $variable_name format.
-;cmd_chain: used in alias command. If set to true, multiple commands in an alias will execute sequentially, rather than all at once (no guarantee of order)
-;echo: whether command inputs are echoed on the console output.
-;genlinks-anyname: used in genlinks command.
-;global: stores the state of the global mode. see the global command for more details.
-;imgDlType: the MIME type of image downloaded with dlimg command. ''warning: image/png is known to crash the browser after several uses.''
-;mru: whether to remember previous commands that you have entered.
+;cmd_varsubst
+: If set to true, enables variable substitution, using the $variable_name format.
+;cmd_chain
+: used in alias command. If set to true, multiple commands in an alias will execute sequentially, rather than all at once (no guarantee of order)
+;echo
+: whether command inputs are echoed on the console output.
+;genlinks-anyname
+: used in genlinks command.
+;global
+: stores the state of the global mode. See the global command for more details.
+;imgDlType
+: the MIME type of image downloaded with dlimg command. ''warning: image/png is known to crash the browser after several uses.''
+;mru
+: whether to remember previous commands that you have entered for the current session.
