@@ -1,5 +1,12 @@
 ==alias==
-Sets 
+Sets an alias so that multiple commands can be executed with a single command [alias].
+ alias name "command1;command2;..."
+The command string can accept placeholders. For example:
+ alias greet "echo good morning, $1."
+And typing the following:
+ greet Gordon
+will output:
+ good morning, Gordon.
 
 ==clc, clear, cls==
 Clears the console log
