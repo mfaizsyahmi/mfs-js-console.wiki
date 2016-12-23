@@ -1,6 +1,6 @@
 '''mfs-js-console''' is a GM userscript that adds a little CLI on pages
 
-==Available features==
+==Feature summary==
 *argument parsing with "quoted strings", -key values and -switches
 *most-recently used (MRU) list
 *list images on page
@@ -12,16 +12,21 @@
 *sequential and timed batch execution. Used with audio-video, for example, to write the lyrics as the song plays
 *variables
 **variables set to page element attributes using CSS/jQuery/querySelector selector syntax
-*variable substitution in commands[note 1]
+*variable substitution in commands[ note 1]
 *aliases
 *global mode. console output from any page to all pages with console set to global mode.
 *custom command support
-[note 1]: functionality toggled using variable value
+*conditional processing (if command)
+*regex matching (if command)
+*partial support for markdown links in echo (echomd)
+[ note 1]: functionality toggled using variable value
 
 ==Commands==
-''Main page: [https://github.com/mfaizsyahmi/mfs-js-console/wiki/Commands Commands]''
+''Main page: [[Commands|Commands]]''
 
 ==Planned features==
+*math expression evaluation
+*autoexec file
 *GUI icon binds to commands
 
 ==Usage notes==
