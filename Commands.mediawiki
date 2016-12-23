@@ -19,12 +19,15 @@ Downloads images. There are two modes:
 #Download images on the page the command is run
 #Download a range of images from the specified url pattern
  dlimg [options]
-Please consult [[#listimg|listimg]] for a full syntax for the above mode
+Please consult [[Commands#listimg|listimg]] for a full syntax for the above mode
  dlimg <url-pattern> <start> <end>
-Please consult [[#genlinks|genlinks]] for a full syntax for the above mode.
+Please consult [[Commands#genlinks|genlinks]] for a full syntax for the above mode.
 
 ==echo==
 Classic echo command. Prints back whatever string is provided as argument. No argument results in a blank line.
+
+==echomd==
+Same as above, but supports markdown link syntax i.e. [text](link). The link follows HTML's href specification, and is relative to the website and page the console is running on.
 
 ==exec==
 Executes a text file url containing a compatible mfs-js-console batch file.
@@ -63,7 +66,7 @@ Prints a list of commands.
 ==if==
 Performs conditional parsing or regular expression matching.
  if <value1> <operator> <value2> <"commandBlock1"> [else] ["commandBlock2"]
-*''operator'' can be one of the following: ==, !=, >, >=, <, <=
+*''operator'' can be one of the following: ==, !=, &gt;, &gt;=, &lt;, &lt;=
 *''"commandBlock1"'' and ''"commandBlock2"'' can take multiple commands separated by semicolons, like alias. For complex sequence of commands it is advisable to use an alias here instead.
 
  if <regexp> in <value> <"commandBlock1"> [else] ["commandBlock2"] [-i]
@@ -83,6 +86,9 @@ Play[s] html5-compatible media file[s].
 
 ==reload==
 Reloads the page the console is currently in, resetting the console.
+
+==resetvar==
+Clears all aliases and variables. Subsequent loads will load the default variable set. '''''This action cannot be undone.'''
 
 ==savevar==
 Commits variables (see "var") to Greasemonkey's data storage. The new variables will take effect on subsequent page loads on any tab.
@@ -156,4 +162,4 @@ If the variable ''cmd_varsubst'' evaluates to true, a variable substitution proc
 
 Substitution can be in the form of $varname, or ${varname}.
 
-See the [[Command Chaining|Commands#Command chaining]] subsection under [[alias|Commands#alias]] regarding variable substitution in alias and batch files.
+See the [[Commands#Command chaining|Command Chaining]] subsection under [[Commands#alias|alias]] regarding variable substitution in alias and batch files.
