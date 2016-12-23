@@ -57,6 +57,15 @@ This command stores the global mode state in the "global" variable. This means y
 ==help==
 Prints a list of commands.
 
+==if==
+Performs conditional parsing or regular expression matching.
+ if <value1> <operator> <value2> <"commandBlock1"> [else] ["commandBlock2"]
+*''operator'' can be one of the following: ==, !=, >, >=, <, <=
+*''"commandBlock1"'' and ''"commandBlock2"'' can take multiple commands separated by semicolons, like alias. For complex sequence of commands it is advisable to use an alias here instead.
+
+ if <regexp> in <value> <"commandBlock1"> [else] ["commandBlock2"] [-i]
+The above syntax performs a regular expressions matching. If a match is found ''commandBlock1'' is executed, otherwise ''commandBlock2'' is executed, if any. If ''-i'' switch is set, performs case-insensitive matching.
+
 ==listimg==
 Lists images on the page the command is run.
  listimg [-thumb] [-w minwidth] [-W maxwidth] [-h minheight] [-H maxheight]
