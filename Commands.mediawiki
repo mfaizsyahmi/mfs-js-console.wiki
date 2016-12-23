@@ -1,12 +1,15 @@
 ==alias==
 Sets an alias so that multiple commands can be executed with a single command [alias].
- alias name "command1;command2;..."
+ alias <name> <"command1;command2;...">
 The command string can accept placeholders. For example:
  alias greet "echo good morning, $1."
 And typing the following:
  greet Gordon
 will output:
  good morning, Gordon.
+
+===Command chaining===
+If the variable ''cmd_chain'' evaluates to true, the commands will be executed in order. Otherwise, the commands will fire all at once, without guarantee of order. The latter behaviour might be undesirable if you're setting or using variables (not to be confused with placeholders) in the command list.
 
 ==clc, clear, cls==
 Clears the console log
@@ -136,3 +139,21 @@ Var can now retrieve values from the web page and put it in variables.
 : the MIME type of image downloaded with dlimg command. ''warning: image/png is known to crash the browser after several uses.''
 ;mru
 : whether to remember previous commands that you have entered for the current session.
+
+===Dynamic variables===
+The following variables are generated dynamically upon execution, unless intentionally set by you:
+;location
+: the URL of the current page.
+;fulldate
+: the current full date, with a value similar to those output with ''date''.
+;date
+: the current date, equivalent to ''date -d'' 's output.
+;time
+: the current time, equivalent to ''date 't'' 's output.
+
+===Variable Substitution===
+If the variable ''cmd_varsubst'' evaluates to true, a variable substitution process is carried out to entered commands.
+
+Substitution can be in the form of $varname, or ${varname}.
+
+See the [[Command Chaining|Commands#Command chaining]] subsection under [[alias|Commands#alias]] regarding variable substitution in alias and batch files.
