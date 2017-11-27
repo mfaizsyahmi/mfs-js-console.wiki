@@ -1,4 +1,4 @@
-==alias==
+==alias, unalias==
 Sets an alias so that multiple commands can be executed with a single command [alias].
  alias <name> <"command1;command2;...">
 The command string can accept placeholders. For example:
@@ -8,6 +8,8 @@ And typing the following:
 will output:
  good morning, Gordon.
 
+To remove an alias use:
+ unalias <name>
 ===Command chaining===
 If the variable ''cmd_chain'' evaluates to true, the commands will be executed in order. Otherwise, the commands will fire all at once, without guarantee of order. The latter behaviour might be undesirable if you're setting or using variables (not to be confused with placeholders) in the command list.
 
@@ -23,11 +25,32 @@ Please consult [[Commands#listimg|listimg]] for a full syntax for the above mode
  dlimg <url-pattern> <start> <end>
 Please consult [[Commands#genlinks|genlinks]] for a full syntax for the above mode.
 
+==dom_event==
+Fires an event to elements on the page
+ dom_event <selector> <event name> [-options]
+;selector
+:A CSS/jQuery/querySelector string to match elements. The event will be fired on all matched elements
+;event name
+:name of event. currently supports "click" and "keypress". The event properties shall be included using -key values
+:several shorthands are supplied e.g. "click_right", "click_middle", "keypress_enter" and "keypress_esc"
+
+For a list of supported event names and properties type:
+ dom_event -help
+
 ==echo==
 Classic echo command. Prints back whatever string is provided as argument. No argument results in a blank line.
 
+To print the value of a variable type the variable name preceded with $ (not recommended) or inside a ${} bracket (recommended).
+
+==echocr==
+Removes the last line of the console before printing, effectively replacing that line with a new text.
+
 ==echomd==
-Same as above, but supports markdown link syntax i.e. [text](link). The link follows HTML's href specification, and is relative to the website and page the console is running on.
+Same as echo, but supports a limited amount of formatting i.e. [text](link). Link is relative to the current page. Supported formats:
+ *bold*
+ _italic_
+ [link text](link)
+ [text](cmd:command string)
 
 ==exec==
 Executes a text file url containing a compatible mfs-js-console batch file.
@@ -35,9 +58,18 @@ Executes a text file url containing a compatible mfs-js-console batch file.
 ;url
 :url to text file
 
+==for==
+Loops execution for set numer of times
+ for <varname> <start> <end> <commands> [-step n]
+For each iteration, set <varname> to a value from <start> to <end>, and then execute the <commands>. -step n increments the <varname> by n.
+ for <varname1> in <varname2> <commands> [-indexvar indexvarname] [-keyvar keyvarname]
+If <varname2> is an array, <varname1> is set to the value of each item in the array. To get the index for each iteration set the -indexvar keyvalue with the name of the index variable.
+
+If <varname2> is an object, <varname1> is set to the value of each property in the object. To get the key name for each iteration set the -keyvar keyvalue with the name of the variable.
+
 ==genlinks==
 Generates a list of links of the specified range
- genlinks <url-pattern> <start> <end>
+ genlinks <url-pattern> <start> <end> [-short] [-pad n] [-outputvar varName]
 ;url-pattern
 :a url pattern containing a placeholder $1
 :example: http://your.domain.here/foo/bar/$1.jpg
@@ -45,7 +77,12 @@ Generates a list of links of the specified range
 :the starting number
 ;end
 :the ending number
-Currently numbers are not padded, so a workaround is to include leading zeroes in the pattern.
+;-short
+:outputs the links in a short format
+;-pad n
+:pads the numbers with n e.g. to pad numbers in three decimal places with zeroes use -pad 000
+;-outputvar varName
+;stores the results in an array at varName
 
 If variable "genlinks-anyname" is set to true, then url-pattern would not require a placeholder. The downside is you cannot define name prefixes.
 
@@ -59,6 +96,7 @@ This command stores the global mode state in the "global" variable. This means y
 ''Notes:''
 *Do not edit the "global" variable directly. The changes will ''not'' take effect immediately.
 *This command does not affect the MRU. (at least for now)
+*Currently global consoles do not share variables
 
 ==help==
 Prints a list of commands.
@@ -66,11 +104,19 @@ Prints a list of commands.
 ==if==
 Performs conditional parsing or regular expression matching.
  if <value1> <operator> <value2> <"commandBlock1"> [else] ["commandBlock2"]
-*''operator'' can be one of the following: ==, !=, &gt;, &gt;=, &lt;, &lt;=
+*''operator'' can be one of the following: ==, !=, &gt;, &gt;=, &lt;, &lt;=, 
 *''"commandBlock1"'' and ''"commandBlock2"'' can take multiple commands separated by semicolons, like alias. For complex sequence of commands it is advisable to use an alias here instead.
 
- if <regexp> in <value> <"commandBlock1"> [else] ["commandBlock2"] [-i]
-The above syntax performs a regular expressions matching. If a match is found ''commandBlock1'' is executed, otherwise ''commandBlock2'' is executed, if any. If ''-i'' switch is set, performs case-insensitive matching.
+ if <value1> in <value2> <"commandBlock1"> [else] ["commandBlock2"]
+ if <value2> contains <value1> <"commandBlock1"> [else] ["commandBlock2"]
+Depending on the type of <value2>, this performs either regular expressions matching or check for <value1> in <value2>.
+
+If <value2> is an array, check that <value1> exists in the array. If <value2> is an object, check that the property <value1> exists (it does not check the value).
+
+If <value2> is a string, a regular expressions matching is performed. If a match is found ''commandBlock1'' is executed, otherwise ''commandBlock2'' is executed, if any. To perform case-insensitive matching the full regular expression syntax is required e.g. /pattern/i.
+
+The if command can be chained:
+ if [test condition 1] "commandBlock1" else if [test condition 2] "commandBlock2" else "commandBlock3"
 
 ==listimg==
 Lists images on the page the command is run.
@@ -80,9 +126,26 @@ Lists images on the page the command is run.
 ;-w minwidth, -W maxwidth, -h minheight, -H maxheight
 :Filters the images to the dimensions provided
 
+==listlink==
+Lists links on the page.
+
+==open==
+Navigates current tab to a new URL.
+ open <Url>
+
+==opentab==
+Opens one or more tabs.
+ opentab [Url1] [Url2] ...[UrlN]
+On v0.6.0 the number of URLs are limited to 32 per command.
+
 ==play==
 Play[s] html5-compatible media file[s].
  play <url-list> [-nocontrols] [-loop] [-autoplay]
+
+==pushvar, popvar==
+Pushes and pops the variable stack. This allows you to change variable values, then return them to their previous values.
+ pushvar
+ popvar
 
 ==reload==
 Reloads the page the console is currently in, resetting the console.
@@ -95,7 +158,7 @@ Commits variables (see "var") to Greasemonkey's data storage. The new variables 
 
 ==time==
 Outputs the time. By default it displays the date and time of your locality.
- time [-d|-t|-iso|-utc]
+ time [-d|-t|-iso|-utc]  [-outputvar outputvarname]
 ;-d
 : outputs the date only
 ;-t
@@ -112,11 +175,15 @@ Loads a text file from a url and outputs it on the console log.
 Views and modifies variables.
  var
 The above command lists out all variable key value pairs.
- var key [value]
+ var key [value] [-append or -add]
 *Sets variable "key" to "value". 
 *Currently value can only be a single word with no space. mfs js console will try to convert numerical values to the correct type, and will store other data as string.
 *Omitting value sets it to ''undefined'', effectively deleting the variable for the current session.
+*If variable of name key already exists, -append allows you to append values to it. If both existing and new values are number than -add adds the new value to the existing value.
 ''Note:'' Modified values only have an effect on the local session, and gets reverted on page load. Execute ''savevar'' to commit the changes permanently.
+
+ var key -prompt
+Prompts the user for a value to store in the variable.
 
 ===Selectors===
 Var can now retrieve values from the web page and put it in variables.
@@ -160,6 +227,6 @@ The following variables are generated dynamically upon execution, unless intenti
 ===Variable Substitution===
 If the variable ''cmd_varsubst'' evaluates to true, a variable substitution process is carried out to entered commands.
 
-Substitution can be in the form of $varname, or ${varname}.
+Substitution can be in the form of $varname (not recommended), or ${varname} (recommended). Additionally ${} supports traversing the child items of a variable array/object.
 
 See the [[Commands#Command chaining|Command Chaining]] subsection under [[Commands#alias|alias]] regarding variable substitution in alias and batch files.
