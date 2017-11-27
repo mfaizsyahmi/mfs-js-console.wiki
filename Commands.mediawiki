@@ -61,11 +61,11 @@ Executes a text file url containing a compatible mfs-js-console batch file.
 ==for==
 Loops execution for set numer of times
  for <varname> <start> <end> <commands> [-step n]
-For each iteration, set <varname> to a value from <start> to <end>, and then execute the <commands>. -step n increments the <varname> by n.
+For each iteration, set ''varname'' to a value from ''start'' to ''end'', and then execute the ''commands''. -step n increments the ''varname'' by n.
  for <varname1> in <varname2> <commands> [-indexvar indexvarname] [-keyvar keyvarname]
-If <varname2> is an array, <varname1> is set to the value of each item in the array. To get the index for each iteration set the -indexvar keyvalue with the name of the index variable.
+If ''varname2'' is an array, ''varname1'' is set to the value of each item in the array. To get the index for each iteration set the -indexvar keyvalue with the name of the index variable.
 
-If <varname2> is an object, <varname1> is set to the value of each property in the object. To get the key name for each iteration set the -keyvar keyvalue with the name of the variable.
+If ''varname2'' is an object, ''varname1'' is set to the value of each property in the object. To get the key name for each iteration set the -keyvar keyvalue with the name of the variable.
 
 ==genlinks==
 Generates a list of links of the specified range
@@ -109,25 +109,26 @@ Performs conditional parsing or regular expression matching.
 
  if <value1> in <value2> <"commandBlock1"> [else] ["commandBlock2"]
  if <value2> contains <value1> <"commandBlock1"> [else] ["commandBlock2"]
-Depending on the type of <value2>, this performs either regular expressions matching or check for <value1> in <value2>.
+Depending on the type of ''value2'', this performs either regular expressions matching or check for ''value1'' in ''value2''.
 
-If <value2> is an array, check that <value1> exists in the array. If <value2> is an object, check that the property <value1> exists (it does not check the value).
+If ''value2'' is an array, check that ''value1'' exists in the array. If <value2> is an object, check that the property ''value1'' exists (it does not check the value).
 
-If <value2> is a string, a regular expressions matching is performed. If a match is found ''commandBlock1'' is executed, otherwise ''commandBlock2'' is executed, if any. To perform case-insensitive matching the full regular expression syntax is required e.g. /pattern/i.
+If ''value2'' is a string, a regular expressions matching is performed. If a match is found ''commandBlock1'' is executed, otherwise ''commandBlock2'' is executed, if any. To perform case-insensitive matching the full regular expression syntax is required e.g. /pattern/i.
 
 The if command can be chained:
  if [test condition 1] "commandBlock1" else if [test condition 2] "commandBlock2" else "commandBlock3"
 
 ==listimg==
 Lists images on the page the command is run.
- listimg [-thumb] [-w minwidth] [-W maxwidth] [-h minheight] [-H maxheight]
+ listimg [-thumb] [-w minwidth] [-W maxwidth] [-h minheight] [-H maxheight] [-outputvar varName]
 ;-thumb
 :Outputs thumbnails instead of links
 ;-w minwidth, -W maxwidth, -h minheight, -H maxheight
 :Filters the images to the dimensions provided
 
 ==listlink==
-Lists links on the page.
+List links on the page.
+ listlink [-protocol protocol] [-hostname hostname] [-pathname pathname] [-search querystring] [-hash hash] [-short] [-outputvar varName]
 
 ==open==
 Navigates current tab to a new URL.
@@ -175,7 +176,7 @@ Loads a text file from a url and outputs it on the console log.
 Views and modifies variables.
  var
 The above command lists out all variable key value pairs.
- var key [value] [-append or -add]
+ var key [value] [-append] [-add]
 *Sets variable "key" to "value". 
 *Currently value can only be a single word with no space. mfs js console will try to convert numerical values to the correct type, and will store other data as string.
 *Omitting value sets it to ''undefined'', effectively deleting the variable for the current session.
