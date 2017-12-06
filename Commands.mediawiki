@@ -13,8 +13,30 @@ To remove an alias use:
 ===Command chaining===
 If the variable ''cmd_chain'' evaluates to true, the commands will be executed in order. Otherwise, the commands will fire all at once, without guarantee of order. The latter behaviour might be undesirable if you're setting or using variables (not to be confused with placeholders) in the command list.
 
+==autoexec==
+Manages MFSC's autoexec function. The default autoexec file is called from the installation site, and is editable as a local file in Greasemonkey 3.x. The autoexec file edited from within MFSC is saved in the userscript manager's own separate storage.
+
+ autoexec [enable|disable]
+ autoexec edit
+ autoexec reset [-confirm]
+ autoexec source [resource|value]
+;enable|disable
+:toggles autoexec on/off
+;edit
+:Opens up an editor to edit your autoexec script. Initially you'll start with the default script. Saving it puts it in the userscript manager's storage.
+;reset
+:Resets any saved autoexec, after which the default autoexec file is executed.
+;source 
+:sets which autoexec will be run. "resource" loads the default autoexec, while "value" will load the edited autoexec stored in userscript manager's storage if any, with a fallback to the default.
+
 ==clc, clear, cls==
-Clears the console log
+Clears the console log.
+
+ clear -lastline|-textonly
+;-lastline
+:removes the last line only
+;-textonly
+:Only clears text, keeping any embedded audio/video intact.
 
 ==dlimg==
 Downloads images. There are two modes:
@@ -53,7 +75,7 @@ Same as echo, but supports a limited amount of formatting i.e. [text](link). Lin
  [text](cmd:command string)
 
 ==exec==
-Executes a text file url containing a compatible mfs-js-console batch file.
+Executes a text file url containing a compatible MFSC batch file.
  exec <url>
 ;url
 :url to text file
@@ -96,7 +118,7 @@ This command stores the global mode state in the "global" variable. This means y
 ''Notes:''
 *Do not edit the "global" variable directly. The changes will ''not'' take effect immediately.
 *This command does not affect the MRU. (at least for now)
-*Currently global consoles do not share variables
+*Currently global consoles do not share variables.
 
 ==help==
 Prints a list of commands.
@@ -137,7 +159,7 @@ Navigates current tab to a new URL.
 ==opentab==
 Opens one or more tabs.
  opentab [Url1] [Url2] ...[UrlN]
-On v0.6.0 the number of URLs are limited to 32 per command.
+On v0.6.0+ the number of URLs are limited to 32 per command.
 
 ==play==
 Play[s] html5-compatible media file[s].
@@ -156,6 +178,10 @@ Clears all aliases and variables. Subsequent loads will load the default variabl
 
 ==savevar==
 Commits variables (see "var") to Greasemonkey's data storage. The new variables will take effect on subsequent page loads on any tab.
+
+==setclipboard==
+Sets the contents of the clipboard
+ setclipboard [text]
 
 ==time==
 Outputs the time. By default it displays the date and time of your locality.
@@ -209,13 +235,15 @@ Var can now retrieve values from the web page and put it in variables.
 : used in genlinks command.
 ;global
 : stores the state of the global mode. See the global command for more details.
+:''Changing this value directly will not trigger the global mode.''
 ;imgDlType
 : the MIME type of image downloaded with dlimg command. ''warning: image/png is known to crash the browser after several uses.''
 ;mru
 : whether to remember previous commands that you have entered for the current session.
 
 ===Dynamic variables===
-The following variables are generated dynamically upon execution, unless intentionally set by you:
+The following variables are generated dynamically upon execution, unless intentionally set by the user. It is further denoted with a preceding asterisk in the variable listing.
+
 ;location
 : the URL of the current page.
 ;fulldate
@@ -228,6 +256,9 @@ The following variables are generated dynamically upon execution, unless intenti
 ===Variable Substitution===
 If the variable ''cmd_varsubst'' evaluates to true, a variable substitution process is carried out to entered commands.
 
-Substitution can be in the form of $varname (not recommended), or ${varname} (recommended). Additionally ${} supports traversing the child items of a variable array/object.
+Substitution can be in the form of $varname (not recommended), or ${varname} (recommended). Additionally ${} supports the object notation, allowing traversal of the child items of a variable array/object.
 
 See the [[Commands#Command chaining|Command Chaining]] subsection under [[Commands#alias|alias]] regarding variable substitution in alias and batch files.
+
+===Output to variable===
+Several commands can accept the "-outputvar ''varname''" parameter, in which case the output will be directed to the variable of that name. ''varname'' also supports the object notation.
